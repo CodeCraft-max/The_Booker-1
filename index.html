@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Booker — Public Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link href="./favicon.png" rel="icon" type="image/png">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top">
+      <span class="wordmark-ribbon" aria-hidden="true"></span>
+      THE BOOKER
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#catalog">Catalog</a>
+      <a href="#rooms">Reading Rooms</a>
+      <a href="#programs">Programs</a>
+      <a href="#visit">Visit</a>
+      <a class="nav-cta" href="#join">Get a card</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Public Reading Room · Est. 1994</p>
+        <h1>Check<br>something<br><em>out.</em></h1>
+        <p class="hero-sub">The Booker holds forty thousand titles, six reading rooms, and no late fees on record. Search the catalog below, or come pull a card yourself.</p>
+        <form class="hero-search" id="heroSearchForm" role="search">
+          <label for="heroSearch" class="visually-hidden">Search the catalog</label>
+          <input type="text" id="heroSearch" placeholder="Search by title or author…" autocomplete="off">
+          <button type="submit">Search</button>
+        </form>
+      </div>
+
+      <div class="library-card" aria-hidden="true">
+        <div class="library-card-top">
+          <span class="lc-label">THE BOOKER</span>
+          <span class="lc-sub">Reading Room &amp; Free Circulation</span>
+        </div>
+        <dl class="lc-fields">
+          <div><dt>Card No.</dt><dd>000,001</dd></div>
+          <div><dt>Founded</dt><dd>1994</dd></div>
+          <div><dt>Holdings</dt><dd>40,412 vols.</dd></div>
+          <div><dt>Rooms</dt><dd>Six, all quiet</dd></div>
+        </dl>
+        <div class="lc-stamps">
+          <span class="stamp stamp-maroon">RENEWED</span>
+          <span class="stamp stamp-forest">NO FEE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS / LEDGER -->
+  <section class="ledger">
+    <div class="wrap ledger-grid">
+      <div class="ledger-item">
+        <span class="ledger-num">40,412</span>
+        <span class="ledger-label">titles on the shelf</span>
+      </div>
+      <div class="ledger-item">
+        <span class="ledger-num">6</span>
+        <span class="ledger-label">reading rooms</span>
+      </div>
+      <div class="ledger-item">
+        <span class="ledger-num">0</span>
+        <span class="ledger-label">late fees ever collected</span>
+      </div>
+      <div class="ledger-item">
+        <span class="ledger-num">1994</span>
+        <span class="ledger-label">the year we opened the doors</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD CATALOG -->
+  <section class="catalog-section" id="catalog">
+    <div class="wrap">
+      <p class="eyebrow">Card Catalog</p>
+      <h2>Pull a drawer, find a book.</h2>
+      <p class="section-sub">Filter by drawer, or search above. Every card can still be checked out — try it.</p>
+
+      <div class="drawers" id="drawerTabs">
+        <button class="drawer" data-filter="all" aria-pressed="true">
+          <span class="drawer-pull"></span>ALL&nbsp;A–Z
+        </button>
+        <button class="drawer" data-filter="Fiction" aria-pressed="false">
+          <span class="drawer-pull"></span>FICTION📚
+        </button>
+        <button class="drawer" data-filter="Poetry" aria-pressed="false">
+          <span class="drawer-pull"></span>POETRY📕
+        </button>
+        <button class="drawer" data-filter="Philosophy" aria-pressed="false">
+          <span class="drawer-pull"></span>PHILOSOPHY📗
+        </button>
+        <button class="drawer" data-filter="Science" aria-pressed="false">
+          <span class="drawer-pull"></span>SCIENCE📘
+        </button>
+        <button class="drawer" data-filter="Mystery" aria-pressed="false">
+          <span class="drawer-pull"></span>MYSTERY📔
+        </button>
+        <button class="drawer" data-filter="History" aria-pressed="false">
+          <span class="drawer-pull"></span>HISTORY📙
+        </button>
+      </div>
+
+      <p class="catalog-count" id="catalogCount" aria-live="polite">12 of 12 cards showing</p>
+
+      <div class="index-cards" id="indexCards"><!-- injected by script.js --></div>
+      <p class="no-results" id="noResults" hidden>No cards match that search. Try another title or author.</p>
+    </div>
+  </section>
+
+  <!-- READING ROOMS -->
+  <section class="rooms" id="rooms">
+    <div class="wrap">
+      <p class="eyebrow">Where to sit</p>
+      <h2>Six rooms, six kinds of quiet.</h2>
+      <div class="room-grid">
+        <article class="room-card">
+          <span class="room-stamp">RM. 1</span>
+          <h3>The Reading Room</h3>
+          <p>North-facing windows, forty seats, and a rule against phone calls that we will enforce with a look.</p>
+        </article>
+        <article class="room-card">
+          <span class="room-stamp">RM. 2</span>
+          <h3>Periodicals</h3>
+          <p>Newspapers on wooden dowels, journals going back further than most of our members.</p>
+        </article>
+        <article class="room-card">
+          <span class="room-stamp">RM. 3</span>
+          <h3>The Children's Alcove</h3>
+          <p>Low shelves, floor cushions, and a standing invitation to read the last page first.</p>
+        </article>
+        <article class="room-card">
+          <span class="room-stamp">RM. 4</span>
+          <h3>Silent Study</h3>
+          <p>No talking, no whispering, no exceptions. Bring headphones if you need them.</p>
+        </article>
+        <article class="room-card">
+          <span class="room-stamp">RM. 5</span>
+          <h3>The Map Room</h3>
+          <p>Atlases, local archives, and a table wide enough to unfold anything on it.</p>
+        </article>
+        <article class="room-card">
+          <span class="room-stamp">RM. 6</span>
+          <h3>Community Table</h3>
+          <p>Long oak table for book clubs, writing groups, and anyone who needs the company.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="programs" id="programs">
+    <div class="wrap programs-inner">
+      <div class="programs-copy">
+        <p class="eyebrow">On the calendar</p>
+        <h2>Things happening between the shelves.</h2>
+        <p class="section-sub">Everything below is free and open to anyone with a card — or anyone willing to get one at the door.</p>
+      </div>
+      <ul class="program-list">
+        <li>
+          <span class="program-day">SAT · 10:00</span>
+          <div>
+            <h3>Story Hour</h3>
+            <p>Picture books and a bit of noise, forgiven in advance. Children's Alcove.</p>
+          </div>
+        </li>
+        <li>
+          <span class="program-day">1ST THU · 19:00</span>
+          <div>
+            <h3>Author Talks</h3>
+            <p>A working writer, a stack of their books, and questions from the floor. Reading Room.</p>
+          </div>
+        </li>
+        <li>
+          <span class="program-day">WED · 18:30</span>
+          <div>
+            <h3>Silent Book Club</h3>
+            <p>Bring anything you like. We read together and talk after, briefly. Community Table.</p>
+          </div>
+        </li>
+        <li>
+          <span class="program-day">TUE · 16:00</span>
+          <div>
+            <h3>Teen Writing Lab</h3>
+            <p>Drafts, feedback, and snacks, roughly in that order of importance. Silent Study.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- JOIN / GET A CARD -->
+  <section class="join" id="join">
+    <div class="wrap join-inner">
+      <div class="join-copy">
+        <p class="eyebrow">Membership</p>
+        <h2>Get a card. It's free.</h2>
+        <p class="section-sub">Fill this in and we'll have a card ready at the front desk — no ID required for your first visit, just a name we can call you.</p>
+      </div>
+      <form class="join-form" id="joinForm">
+        <label for="joinName">Name</label>
+        <input type="text" id="joinName" name="name" required placeholder="Your name">
+        <label for="joinEmail">Email</label>
+        <input type="email" id="joinEmail" name="email" required placeholder="you@example.com">
+        <button type="submit">Issue my card</button>
+        <p class="join-confirm" id="joinConfirm" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- VISIT / FOOTER -->
+<footer class="site-footer" id="visit">
+  <div class="wrap footer-grid">
+    <div class="footer-block">
+      <p class="wordmark small">THE BOOKER</p>
+      <p>428 Elm &amp; Marrow Street<br>Reading, wherever you are</p>
+    </div>
+    <div class="footer-block">
+      <h4>Hours</h4>
+      <dl class="hours">
+        <div><dt>Mon–Fri</dt><dd>9:00 – 20:00</dd></div>
+        <div><dt>Saturday</dt><dd>10:00 – 18:00</dd></div>
+        <div><dt>Sunday</dt><dd>12:00 – 17:00</dd></div>
+      </dl>
+    </div>
+    <div class="footer-block">
+      <h4>Desk</h4>
+      <p><a href="mailto:moramarmar2013@gmail.com">moramarmar2013@gmail.com</a><br>
+      (+20) 122-976-1676</p>
+    </div>
+    <div class="footer-block">
+      <h4>Newsletter</h4>
+      <p>One email a month. No renewal reminders, we promise those come by phone.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <label for="newsletterEmail" class="visually-hidden">Email address</label>
+        <input type="email" id="newsletterEmail" placeholder="you@example.com" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year"></span> The Booker Public Reading Room. All books returned, eventually.</p>
+  </div>
+</footer>
+
+<script src="./app.js" defer></script>
+</body>
+</html>
